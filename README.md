@@ -44,39 +44,26 @@ Helpers: `mek_load_motion.m`, `mek_elements_from_triggers.m`, `mek_laps_from_tri
 `mek_lap_stops.m`, `mek_assign_laps.m`, `mek_propose_laps.m`, `mek_gait_qc_plot.m`, `load_subject_h5.m`.
 Requires the Signal Processing Toolbox and `load_xdf` on the MATLAB path.
 
-### Gait: Python route (HDF5 files)
-
-| Script | Purpose |
-|---|---|
-| `00_inspect_hdf5.py` | prints the structure of one HDF5 file |
-| `01_explore_xdf.py` | first look at one XDF recording (streams, sampling rates, markers) |
-| `02_build_events.py` + `gait_tools.py` | clean event, lap and element tables per participant with automatic checks and manual corrections |
-| `03_extract_gait.py` + `gait_features.py` | gait metrics per lap and element from the two Movella DOT sensors |
-
-Both routes produce per-lap and per-element gait tables. [State here which route produced the results in the paper.]
-
 ### Statistics and figures (Python)
 
-Run `05` first, then the others. Each script prints its output folder and writes tables (CSV), a text report and figures.
+Each script prints its output folder and writes tables (CSV), a text report and figures.
 
 | Script | Purpose |
 |---|---|
-| `00_sample_desc.py` | sample description, subjective load ratings, type of sport per group |
-| `04_group_stats.py` | gait per obstacle element (group effect, Tukey HSD, development over laps, dual-task cost) |
-| `04b_obstacle_stats.py` | cadence and stride time restricted to the obstacle elements; combined figure (A lap time, B cadence, C stride time) |
-| `05_accuracy_stats.py` | accuracy of the story questions; participants below `MIN_STORY_ACC` are excluded here |
-| `06_hr_stats.py` | heart rate per group and block (pre, intervention, post) |
-| `06b_hr_pre_individual.py` | pre-block heart rate for each participant, one plot per group |
-| `07_prepost_stats.py` | pre/post analysis of the cognitive outcomes with planned contrasts H1 to H3 |
-| `08_publication_figures.py` | publication figures from the output of 07 (and of 04, 06, 05) |
-| `09_individual_effects.py` | individual-effects correlations (accuracy and obstacle-corrected stride time with the outcomes) |
+| `mek_MoCo_01_sample_desc.py` | sample description, subjective load ratings, type of sport per group |
+| `mek_MoCo_02_hr_stats.py` | heart rate per group and block (pre, intervention, post) |
+| `mek_MoCo_02b_hr_pre_individual.py` | pre-block heart rate for each participant, one plot per group |
+| `mek_MoCo_03_accuracy_stats.py` | accuracy of the story questions; participants below `MIN_STORY_ACC` are excluded here |
+| `mek_MoCo_04_group_stats.py` | gait per obstacle element (group effect, Tukey HSD, development over laps, dual-task cost) |
+| `mek_MoCo_04b_obstacle_stats.py` | cadence and stride time restricted to the obstacle elements; combined figure (A lap time, B cadence, C stride time) |
+| `mek_MoCo_05_prepost_stats.py` | pre/post analysis of the cognitive outcomes with planned contrasts H1 to H3 |
+| `mek_MoCo_06_publication_figures.py` | publication figures from the output of 07 (and of 04, 06, 05) |
 
-Typical order: `05`, `04`, `04b`, `06`, `07`, `08`, `09`.
 
 ## Requirements
 
-- Python 3 with `numpy`, `pandas`, `scipy`, `matplotlib`, `seaborn`; `statsmodels` (mixed model in `07`); `h5py`, `pyxdf` for the
-  Python gait route. Without `statsmodels`, `07` still runs the change-score and ANCOVA cross-checks but not the mixed model.
+- Python 3 with `numpy`, `pandas`, `scipy`, `matplotlib`, `seaborn`; `statsmodels` (mixed model in `05`); `h5py`, `pyxdf` for the
+  Python gait route. Without `statsmodels`, `05` still runs the change-score and ANCOVA cross-checks but not the mixed model.
 - MATLAB with the Signal Processing Toolbox for the MATLAB gait route.
 
 ## Configuration
