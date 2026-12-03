@@ -99,7 +99,4 @@ Settings that matter for the results (in `07_prepost_stats.py` unless stated oth
 - **Cross-checks:** change-score analysis and ANCOVA on the post score.
 - **Standardised data:** outcomes can also be expressed in units of the pooled pre-SD (with the group pre means as baseline).
 - **Gait:** group effects with ANOVA and Tukey HSD; obstacle-only analysis from the per-participant mean of the obstacle elements.
-- **Individual effects:** group-centred Spearman correlations (pooled and per group) with bootstrap CIs and partial correlations
-  controlling for baseline.
-
 
